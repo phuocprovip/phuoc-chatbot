@@ -1,20 +1,23 @@
-# Build output from your machine (the image builds its own)
-bin/
-obj/
-.vs/
-.claude/
+# Folder names have no trailing "/": `az acr build` doesn't match "bin/" against the bin folder
+# (Docker itself accepts both forms).
 
-# Secrets: appsettings.json holds the API key and DB password. It is mounted at run time
-# instead (see compose.yaml), so it never ends up inside an image you might share.
+# Build output and editor files from your machine (the image builds its own)
+bin
+obj
+.vs
+.claude
+.git
+
+# Secrets: appsettings.json holds the API key and DB password. Locally it is mounted at run time
+# (see compose.yaml); in Azure the settings come from the container app's environment variables.
 appsettings*.json
 
-# Content mounted at run time, so editing it never needs a rebuild
-Knowledge/
-Evals/
-Persona.md
+# Persona.md and Knowledge/ ARE copied into the image, because Azure has no project folder to
+# mount them from. Locally, compose.yaml mounts your folder's copies over them, so edits still
+# apply without a rebuild.
+Evals
 
-# Docker files themselves
-Dockerfile
+# Files the image doesn't need
 compose.yaml
-.dockerignore
+.gitignore
 DOCKER.md

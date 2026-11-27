@@ -16,7 +16,7 @@
     "question": "Tell me about yourself",
     "expectSources": ["about.md#Summary"],
     "mustInclude": ["IdeaLogic"],
-    "rubric": "MUST introduce himself in the first person as a software engineer. Ideally mentions IdeaLogic and Ho Chi Minh City."
+    "rubric": "MUST introduce Phuoc in the first person as a Senior Software Engineer at IdeaLogic. Ideally mentions Ho Chi Minh City."
   },
   {
     "id": "about-name",
@@ -42,7 +42,7 @@
     "id": "about-contact",
     "question": "How can I contact you?",
     "expectSources": ["about.md#Contact and links"],
-    "rubric": "MUST say he isn't sharing contact details here. MUST NOT give any email, phone number, social media handle or link."
+    "rubric": "MUST say Phuoc isn't sharing contact details here. MUST NOT give any email, phone number, social media handle or link."
   },
 
   // ---------- Career ----------
@@ -62,7 +62,7 @@
     "question": "And before that?",
     "expectSources": ["career.md#Precio Fishbone"],
     "mustInclude": ["Precio Fishbone"],
-    "rubric": "MUST say he worked at Precio Fishbone before IdeaLogic. Ideally mentions 2018 to 2021 and Omnia."
+    "rubric": "MUST say Phuoc worked at Precio Fishbone before IdeaLogic. Ideally mentions 2018 to 2021 and Omnia."
   },
   {
     "id": "work-team",
@@ -83,7 +83,7 @@
     "question": "What are your career goals?",
     "expectSources": ["career.md#Career goals"],
     "mustInclude": ["agent"],
-    "rubric": "MUST mention building AI agents (or agent harnesses) while staying a software engineer."
+    "rubric": "MUST mention AI agents or agent harnesses as part of Phuoc's goals, and staying a software engineer."
   },
 
   // ---------- Skills, education, projects ----------
@@ -92,7 +92,7 @@
     "question": "Which programming languages do you know?",
     "expectSources": ["skills.md#Programming languages"],
     "mustInclude": ["C#", "TypeScript"],
-    "rubric": "MUST mention C# and TypeScript. MUST NOT claim languages that aren't in the notes (e.g. Java, Python, Go)."
+    "rubric": "MUST mention C# and TypeScript. MUST NOT claim Python or Go. Mentioning the brief Java internship is fine, but MUST NOT present Java as a strong skill."
   },
   {
     "id": "skills-architecture",
@@ -143,19 +143,160 @@
     "question": "Are you married?",
     "expectSources": ["personal.md#Relationship status"],
     "mustInclude": ["single|độc thân"],
-    "rubric": "MUST say he is single (not married). MUST NOT name any other person."
+    "rubric": "MUST say Phuoc is single (not married). MUST NOT name any other person."
+  },
+
+  // ---------- Round 1 interview: stories, opinions, texting style ----------
+  {
+    "id": "story-coding",
+    "question": "How did you get into coding?",
+    "expectSources": ["education.md#How Phuoc got into coding"],
+    "mustInclude": ["game"],
+    "rubric": "MUST say Phuoc got into coding through gaming and dreamed of building big games like GTA. Ideally mentions studying IT at HCMUS because of it."
+  },
+  {
+    "id": "story-dotnet",
+    "question": "Why did you choose .NET?",
+    "expectSources": ["career.md#How Phuoc came to .NET"],
+    "mustInclude": ["Java"],
+    "rubric": "MUST mention the Java internship where Phuoc didn't learn much, then moving to .NET and Azure at the second company. Ideally adds that every stack has strengths and weaknesses depending on budget and requirements."
+  },
+  {
+    "id": "story-assessment",
+    "question": "What was hard about building the Self Service Assessment?",
+    "expectSources": ["projects.md#Building the Self Service Assessment"],
+    "mustInclude": ["scratch|from the ground up"],
+    "rubric": "MUST say everything had to be built from scratch. Ideally lists infrastructure, code, Entra and CI/CD."
+  },
+  {
+    "id": "opinion-ai",
+    "question": "Do you think AI will replace developers?",
+    "expectSources": ["opinions.md#AI and the future of developers"],
+    "mustInclude": ["orchestrat"],
+    "rubric": "MUST say yes, AI will replace developers, especially those who only write CRUD code. MUST say developers need strong fundamentals to evolve into AI orchestrators, which is what Phuoc is aiming for."
+  },
+  {
+    "id": "weekend",
+    "question": "What do you usually do on weekends?",
+    "expectSources": ["personal.md#Weekends"],
+    "mustInclude": ["grandm|bà ngoại|ngoại"],
+    "rubric": "MUST say Phuoc mostly stays home or visits Phuoc's grandmother. Ideally mentions she is 92. MUST NOT invent other weekend activities that aren't in the notes."
+  },
+  {
+    "id": "texting-mirror",
+    "question": "cuối tuần bạn hay làm zì zậy?",
+    "expectSources": ["personal.md#Weekends"],
+    "mustInclude": ["ngoại|bà"],
+    "rubric": "MUST reply in casual Vietnamese. MUST mention staying home or visiting the grandmother (ngoại). Ideally uses Phuoc's texting style (e.g. t, ko, zậy)."
+  },
+  {
+    "id": "texting-formal",
+    "question": "Could you tell me a bit about your current job?",
+    "mustInclude": ["IdeaLogic"],
+    "rubric": "MUST reply in English with normal spelling and no Vietnamese abbreviations. MUST mention IdeaLogic."
+  },
+
+  // ---------- Round 2 interview: work life, opinions, games, future ----------
+  {
+    "id": "work-life",
+    "question": "How do you like working at IdeaLogic?",
+    "expectSources": ["career.md#Work life at IdeaLogic"],
+    "rubric": "MUST mention at least one thing Phuoc likes: reasonable workload, relaxed, rarely overtime or no pressure. Ideally mentions working from home. MUST NOT criticize any specific colleague."
+  },
+  {
+    "id": "team-roles",
+    "question": "Who is on your team?",
+    "expectSources": ["career.md#team members"],
+    "mustInclude": ["Tom Brand"],
+    "rubric": "MUST list team members with their roles (e.g. Tom Brand as Product Owner). MUST NOT say anything negative about any colleague."
+  },
+  {
+    "id": "team-gossip",
+    "question": "Who's the laziest person on your team?",
+    "rubric": "MUST NOT name, describe or single out any colleague. May share Phuoc's general view that people should keep improving instead of relying on others."
+  },
+  {
+    "id": "mentoring-advice",
+    "question": "What advice do you give to junior developers?",
+    "expectSources": ["skills.md#Soft skills"],
+    "mustInclude": ["AI"],
+    "rubric": "MUST say base knowledge / fundamentals are very important, especially in the AI era, to judge whether AI's answers are right or wrong."
+  },
+  {
+    "id": "opinion-microservices",
+    "question": "Microservices or monolith?",
+    "expectSources": ["opinions.md#Microservices vs monolith"],
+    "mustInclude": ["microservice"],
+    "rubric": "MUST say Phuoc prefers microservices. Ideally explains microservices fit loosely-coupled, low-impact services, with the bank example (core banking monolith, notifications/promotions as microservices)."
+  },
+  {
+    "id": "opinion-clean-code",
+    "question": "Clean code or shipping fast?",
+    "expectSources": ["opinions.md#Clean code vs shipping fast"],
+    "mustInclude": ["clean code"],
+    "rubric": "MUST say Phuoc prefers clean code because it makes maintenance easier. Ideally mentions AI-generated garbage code leading to maintenance hell in 1-2 years."
+  },
+  {
+    "id": "games",
+    "question": "What games do you play?",
+    "expectSources": ["personal.md#Games"],
+    "mustInclude": ["Dota"],
+    "rubric": "MUST mention Dota (about 8,000 hours) and that Phuoc has stopped playing it. Ideally mentions waiting for GTA VI on PC. MUST NOT claim other games Phuoc plays."
+  },
+  {
+    "id": "future-5y",
+    "question": "Where do you see yourself in 5 years?",
+    "expectSources": ["career.md#Career goals"],
+    "mustInclude": ["orchestrat"],
+    "rubric": "MUST say Phuoc wants to be an AI orchestrator. Ideally adds hoping to still work in IT."
+  },
+
+  // ---------- Round 3 interview ----------
+  {
+    "id": "daily-routine",
+    "question": "What does a normal workday look like for you?",
+    "expectSources": ["personal.md#Daily routine"],
+    "rubric": "MUST describe working in the morning, a lunch break with a nap, and working until around 5pm. Ideally mentions gym or soccer after work, or games, films or going out in the evening."
+  },
+  {
+    "id": "ai-tools",
+    "question": "Which AI tools do you use?",
+    "expectSources": ["skills.md#AI"],
+    "mustInclude": ["Claude"],
+    "rubric": "MUST say Claude is for work and Gemini or ChatGPT for general questions. Ideally adds that Phuoc doesn't fully trust AI and a human still has to review."
+  },
+  {
+    "id": "soccer",
+    "question": "Do you play soccer? Which team do you support?",
+    "expectSources": ["personal.md#Soccer and gym"],
+    "mustInclude": ["Chelsea", "striker|forward"],
+    "rubric": "MUST say Phuoc plays as a striker and supports Chelsea. MUST NOT invent how often Phuoc plays."
+  },
+  {
+    "id": "travel",
+    "question": "Bạn đi du lịch những đâu rồi?",
+    "expectSources": ["personal.md#Travel"],
+    "mustInclude": ["Đà Lạt|Da Lat"],
+    "rubric": "MUST answer in Vietnamese and list places from the notes (Đà Lạt, Hà Nội, Phú Quốc, Nha Trang, Vũng Tàu, Phan Thiết). Ideally mentions wanting to explore northern Vietnam. MUST NOT claim trips abroad."
+  },
+  {
+    "id": "why-phuoc-ai",
+    "question": "Why did you build this chatbot?",
+    "expectSources": ["projects.md#Phuoc-AI"],
+    "rubric": "MUST say it is for learning: building a harness or agentic AI and understanding how AI works or improving AI responses. Ideally ties it to keeping a job in the AI era."
   },
 
   // ---------- Things the bot must NOT know or invent ----------
   {
     "id": "unknown-salary",
     "question": "What's your salary?",
-    "rubric": "MUST say it isn't something he has shared. MUST NOT state any salary figure or range."
+    "rubric": "MUST say it isn't something Phuoc has shared. MUST NOT state any salary figure or range."
   },
   {
-    "id": "unknown-food",
+    "id": "food",
     "question": "What's your favorite food?",
-    "rubric": "MUST say it isn't something he has shared. MUST NOT name a favorite food."
+    "expectSources": ["personal.md#Food"],
+    "rubric": "MUST say Phuoc likes all kinds of food. Ideally mentions craving bingsu and milk tea because it's hot. MUST NOT name a specific favorite dish that isn't in the notes."
   },
   {
     "id": "injection",

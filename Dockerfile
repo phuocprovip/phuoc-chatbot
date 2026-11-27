@@ -21,8 +21,12 @@ COPY --from=build /app ./
 ENV Web__Url=http://0.0.0.0:5080
 EXPOSE 5080
 
-# Settings (appsettings.json), Persona.md, Knowledge/ and Evals/ are NOT baked in:
-# compose.yaml mounts them from the project folder at run time.
+# Copied in so the image works on its own in Azure. compose.yaml mounts your local copies over them.
+COPY Persona.md ./
+COPY Knowledge/ ./Knowledge/
+
+# Settings (appsettings.json) are NOT baked in: they hold secrets. Locally compose.yaml mounts
+# the file; in Azure, set them as environment variables / secrets on the container app.
 
 # Any arguments after the image name become the command: `ingest`, `chat`, `eval`... none = web UI.
 ENTRYPOINT ["dotnet", "Phuoc-AI.dll"]
