@@ -172,6 +172,7 @@ static async Task RunConsoleChatAsync(ChatService chat, bool debug)
             {
                 Console.ForegroundColor = ConsoleColor.DarkGray;
                 Console.WriteLine($"[debug] search: {answer.SearchQuery}");
+                Console.WriteLine($"[debug] tokens: rewrite {answer.RewriteUsage}, answer {answer.AnswerUsage}");
                 if (answer.Sources.Count == 0) Console.WriteLine("[debug] no chunks under the distance cutoff");
                 foreach (var s in answer.Sources)
                     Console.WriteLine($"[debug] {s.Distance:0.000}  {s.Source}  {s.Content.Split('\n')[0]}");

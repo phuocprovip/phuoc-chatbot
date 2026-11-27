@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phuoc-AI Learning Path</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one readable column; a vertical route of 10 stations (the order is real), then a results ledger. */
+  :root {
+    --bg: #f5f7f9;
+    --surface: #ffffff;
+    --ink: #14202b;
+    --muted: #5b6876;
+    --line: #dbe2e9;
+    --accent: #0f6e8c;
+    --done: #1f8a4c;
+    --done-soft: #e3f3ea;
+    --active: #b86b00;
+    --active-soft: #fbeed9;
+    --todo: #8794a1;
+    --todo-soft: #eef1f4;
+    --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f161d; --surface: #16202a; --ink: #e6edf3; --muted: #9aa8b6; --line: #263442;
+      --accent: #4fb3d4; --done: #4cc47f; --done-soft: #15301f; --active: #f0a83a; --active-soft: #3a2a10;
+      --todo: #7f8c99; --todo-soft: #1c2731; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f161d; --surface: #16202a; --ink: #e6edf3; --muted: #9aa8b6; --line: #263442;
+    --accent: #4fb3d4; --done: #4cc47f; --done-soft: #15301f; --active: #f0a83a; --active-soft: #3a2a10;
+    --todo: #7f8c99; --todo-soft: #1c2731; color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 40px 64px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 40px; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: 20px; font-weight: 600; }
+  h3 { font-size: 17px; font-weight: 600; }
+  p { margin: 0; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .lede { color: var(--muted); max-width: 62ch; }
+
+  header { display: grid; gap: 12px; }
+  .progress { display: grid; gap: 8px; margin-top: 8px; }
+  .bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .bar span { height: 10px; border-radius: 2px; background: var(--todo-soft); border: 1px solid var(--line); }
+  .bar span.done { background: var(--done); border-color: var(--done); }
+  .bar span.active { background: repeating-linear-gradient(45deg, var(--active), var(--active) 4px, var(--active-soft) 4px, var(--active-soft) 8px); border-color: var(--active); }
+  .progress-label { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .progress-label b { color: var(--ink); font-weight: 500; }
+
+  .route { list-style: none; margin: 0; padding: 0; display: grid; }
+  .stop { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; position: relative; padding-bottom: 22px; }
+  .stop::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--line); }
+  .stop:last-child::before { display: none; }
+  .stop.done::before { background: var(--done); }
+  .num {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    font-family: var(--font-mono); font-weight: 500; font-size: 14px; font-variant-numeric: tabular-nums;
+    border: 2px solid var(--line); background: var(--surface); color: var(--todo);
+  }
+  .done .num { background: var(--done); border-color: var(--done); color: var(--surface); }
+  .active .num { border-color: var(--active); color: var(--active); background: var(--active-soft); }
+  .body { display: grid; gap: 8px; padding-top: 8px; min-width: 0; }
+  .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .pill { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+  .done .pill { background: var(--done-soft); color: var(--done); }
+  .active .pill { background: var(--active-soft); color: var(--active); }
+  .todo .pill { background: var(--todo-soft); color: var(--todo); }
+  .todo h3 { color: var(--muted); }
+  .what { color: var(--muted); max-width: 66ch; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px;
+    display: grid; gap: 10px; margin-top: 4px;
+  }
+  .card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stat { font-family: var(--font-mono); font-size: 12.5px; padding: 4px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .stat .from { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--todo); }
+  .stat .to { color: var(--done); font-weight: 500; }
+  .active .stat .to { color: var(--active); }
+  code { font-family: var(--font-mono); font-size: 0.92em; background: var(--todo-soft); padding: 1px 5px; border-radius: 4px; }
+
+  section { display: grid; gap: 14px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  td.n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .side { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .side .card { margin: 0; }
+  .side .k { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  footer { color: var(--muted); font-size: 13px; }
+  .back { font-size: 14px; color: var(--accent); text-decoration: none; justify-self: start; }
+  .back:hover { text-decoration: underline; }
+  .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <a class="back" href="./">&larr; Back to chat</a>
+    <span class="eyebrow">Self-learning · AI engineering</span>
+    <h1>Phuoc-AI Learning Path</h1>
+    <p class="lede">Ten steps from a RAG chatbot that talks like Phuoc to the skills behind AI agents and harnesses. Each step changes the bot and is measured with the eval suite before it counts as done.</p>
+    <div class="progress" aria-label="3 of 10 steps done">
+      <div class="bar">
+        <span class="done"></span><span class="done"></span><span class="done"></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="progress-label"><b>3 / 10</b> done · next: streaming · updated 27 Nov 2026</p>
+    </div>
+  </header>
+
+  <ol class="route">
+    <li class="stop done">
+      <div class="num">1</div>
+      <div class="body">
+        <div class="title-row"><h3>Evals</h3><span class="pill">Done</span></div>
+        <p class="what">Measure the bot before changing it, so every later step has a score to beat.</p>
+        <div class="card">
+          <ul>
+            <li>Three checks per case: right sections retrieved, required keywords, and an LLM judge with the full notes as reference.</li>
+            <li>MUST / MUST NOT rubrics made the judge strict on facts and relaxed on wording.</li>
+            <li><code>dotnet run -- eval</code>, results saved per run.</li>
+          </ul>
+          <div class="stats"><span class="stat">first full run <span class="to">35/38</span></span></div>
+        </div>
+      </div>
+    </li>
+
+    <li class="stop done">
+      <div class="num">2</div>
+      <div class="body">
+        <div class="title-row"><h3>Retrieval quality</h3><span class="pill">Done</span></div>
+        <p class="what">Find the right notes for each question, including exact names.</p>
+        <div class="card">
+          <ul>
+            <li>Found the cause: the query rewrite put "Phuoc" in every search, and every note mentions Phuoc, so the topic got drowned out. "Where do you work?" ranked the job section #19.</li>
+            <li>Wrote BM25 keyword search (rare words like "IdeaLogic" or "Khá" score high) and merged it with vector search using Reciprocal Rank Fusion.</li>
+            <li>Added <code>search</code> to inspect rankings and <code>eval --retrieval</code> to compare search modes in about a minute.</li>
+          </ul>
+          <div class="stats">
+            <span class="stat">Hit@8 <span class="from">35/37</span> → <span class="to">39/39</span></span>
+            <span class="stat">MRR <span class="from">0.788</span> → <span class="to">0.901</span></span>
+            <span class="stat">full eval <span class="from">42/43</span> → <span class="to">45/45</span></span>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="stop done">
+      <div class="num">3</div>
+      <div class="body">
+        <div class="title-row"><h3>Context engineering</h3><span class="pill">Done</span></div>
+        <p class="what">Decide what goes into the prompt, in what order, and what it costs.</p>
+        <div class="card">
+          <ul>
+            <li>Token usage recorded per LLM call, in the eval and in <code>chat --debug</code>.</li>
+            <li>The rewrite step now returns only the search query; four unused fields are gone. Output tokens are the slowest part of a call.</li>
+            <li>Prompt reordered static-first (identity, voice, rules → history → date and notes → message), so Azure can serve the start from its prompt cache.</li>
+            <li>Notes wrapped in <code>&lt;note section="…"&gt;</code> tags and marked as information, not instructions.</li>
+            <li>Learned: caching is per server and best-effort. Static-first makes hits possible; routing decides how often they happen.</li>
+          </ul>
+          <div class="stats">
+            <span class="stat">rewrite output <span class="from">112</span> → <span class="to">30 tokens</span></span>
+            <span class="stat">avg latency <span class="from">3.3s</span> → <span class="to">2.8s</span></span>
+            <span class="stat">cached input <span class="from">11%</span> → <span class="to">~51% eval · ~65% in chat</span></span>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="stop todo">
+      <div class="num">4</div>
+      <div class="body">
+        <div class="title-row"><h3>Streaming</h3><span class="pill">Next</span></div>
+        <p class="what">Show the reply word by word in the web UI instead of waiting for the whole answer.</p>
+      </div>
+    </li>
+    <li class="stop todo">
+      <div class="num">5</div>
+      <div class="body">
+        <div class="title-row"><h3>Tool calling</h3><span class="pill">Planned</span></div>
+        <p class="what">Let the model call C# functions, starting with real-time weather.</p>
+      </div>
+    </li>
+    <li class="stop todo">
+      <div class="num">6</div>
+      <div class="body">
+        <div class="title-row"><h3>MCP client</h3><span class="pill">Planned</span></div>
+        <p class="what">Connect to an existing MCP server (Google Maps Grounding Lite) and use its tools.</p>
+      </div>
+    </li>
+    <li class="stop todo">
+      <div class="num">7</div>
+      <div class="body">
+        <div class="title-row"><h3>MCP server</h3><span class="pill">Planned</span></div>
+        <p class="what">Expose Phuoc's knowledge as an MCP server that other AI apps can use.</p>
+      </div>
+    </li>
+    <li class="stop todo">
+      <div class="num">8</div>
+      <div class="body">
+        <div class="title-row"><h3>Agentic RAG</h3><span class="pill">Planned</span></div>
+        <p class="what">Let the model decide when and what to search, and search again when the first try isn't enough.</p>
+      </div>
+    </li>
+    <li class="stop todo">
+      <div class="num">9</div>
+      <div class="body">
+        <div class="title-row"><h3>Memory</h3><span class="pill">Planned</span></div>
+        <p class="what">Remember people and past conversations across sessions.</p>
+      </div>
+    </li>
+    <li class="stop todo">
+      <div class="num">10</div>
+      <div class="body">
+        <div class="title-row"><h3>Observability</h3><span class="pill">Planned</span></div>
+        <p class="what">Trace every request (rewrite, search, answer) with timings and tokens, so problems in production are visible.</p>
+      </div>
+    </li>
+  </ol>
+
+  <section>
+    <h2>Eval scoreboard</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Milestone</th><th>Cases passed</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td>Step 1 · first full run</td><td class="n">35 / 38</td><td>Eval harness with retrieval, keyword and LLM-judge checks</td></tr>
+          <tr><td>Interview round 3</td><td class="n">42 / 43</td><td>More facts and voice examples; 5 new cases</td></tr>
+          <tr><td>Step 2 · retrieval</td><td class="n">45 / 45</td><td>Name-free search query, hybrid BM25 + vector search, 2 name-lookup cases</td></tr>
+          <tr><td>Step 3 · leaner prompts</td><td class="n">45 / 45</td><td>Rewrite returns only the query; prompt reordered static-first for caching</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Knowledge base</h2>
+    <div class="side">
+      <div class="card"><span class="k">Interviews</span><p>3 rounds done. Facts go into the Knowledge notes; real replies become voice examples.</p></div>
+      <div class="card"><span class="k">Notes</span><p>7 files: about, career, education, skills, projects, personal, opinions.</p></div>
+      <div class="card"><span class="k">Next round</span><p>After step 2's search fixes: fill the gaps found by chatting with the bot like a stranger would.</p></div>
+    </div>
+  </section>
+
+  <footer>Built with .NET 10, Azure OpenAI and PostgreSQL + pgvector. Numbers come from the eval runs in this project.</footer>
+</div>
+</body>
+</html>

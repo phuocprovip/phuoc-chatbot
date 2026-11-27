@@ -28,7 +28,9 @@ namespace Phuoc_AI.Core.Evals
         bool? JudgePass,
         string? JudgeReason,
         long LatencyMs,
-        string? Error)
+        string? Error,
+        TokenUsage? RewriteUsage = null,
+        TokenUsage? AnswerUsage = null)
     {
         public bool Passed => Error is null && RetrievalPass != false && KeywordPass != false && JudgePass != false;
     }
@@ -107,7 +109,8 @@ namespace Phuoc_AI.Core.Evals
             }
 
             return new EvalResult(c.Id, c.Question, answer.Answer, answer.SearchQuery, retrieved,
-                retrievalPass, missingSources, keywordPass, missingKeywords, judgePass, judgeReason, latency, null);
+                retrievalPass, missingSources, keywordPass, missingKeywords, judgePass, judgeReason, latency, null,
+                answer.RewriteUsage, answer.AnswerUsage);
         }
 
         private async Task<(bool Pass, string Reason)> JudgeAsync(EvalCase c, string answer)
@@ -197,6 +200,9 @@ Reply to grade:
             var retrieval = results.Where(r => r.RetrievalPass is not null).ToList();
             var keyword = results.Where(r => r.KeywordPass is not null).ToList();
             var judge = results.Where(r => r.JudgePass is not null).ToList();
+            var rewrite = results.Select(r => r.RewriteUsage).OfType<TokenUsage>().ToList();
+            var answer = results.Select(r => r.AnswerUsage).OfType<TokenUsage>().ToList();
+            static int Avg(List<TokenUsage> list, Func<TokenUsage, int> pick) => list.Count == 0 ? 0 : (int)list.Average(pick);
 
             return new
             {
@@ -207,6 +213,11 @@ Reply to grade:
                 Judge = Rate(judge.Count(r => r.JudgePass == true), judge.Count),
                 Errors = results.Count(r => r.Error is not null),
                 AvgLatencyMs = results.Count == 0 ? 0 : (long)results.Average(r => r.LatencyMs),
+                AvgTokens = new
+                {
+                    Rewrite = new { Input = Avg(rewrite, u => u.Input), Cached = Avg(rewrite, u => u.CachedInput), Output = Avg(rewrite, u => u.Output) },
+                    Answer = new { Input = Avg(answer, u => u.Input), Cached = Avg(answer, u => u.CachedInput), Output = Avg(answer, u => u.Output) },
+                },
             };
         }
     }
