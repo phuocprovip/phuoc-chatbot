@@ -1,0 +1,41 @@
+# Runs Phuoc-AI plus a local PostgreSQL with pgvector. See DOCKER.md for how to use it.
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: phuoc-rag
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres   # local-only throwaway password
+    ports:
+      # Host port 5433 (not 5432, which your local PostgreSQL already uses), so
+      # `dotnet ef database update` on your machine can reach this database.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # keeps the data when the container is removed
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d phuoc-rag"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Environment variables override appsettings.json ("__" = section separator).
+      # This points the app at the db container above. Delete this line to use the
+      # connection string from appsettings.json (your Azure database) instead.
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=phuoc-rag;Username=postgres;Password=postgres"
+    ports:
+      - "127.0.0.1:5080:5080"       # 127.0.0.1 = only your machine can open the UI (it has no sign-in)
+    volumes:
+      - ./appsettings.json:/app/appsettings.json:ro
+      - ./Persona.md:/app/Persona.md:ro
+      - ./Knowledge:/app/Knowledge:ro
+      - ./Evals:/app/Evals          # read-write: eval results are saved to Evals/results
+
+volumes:
+  pgdata:

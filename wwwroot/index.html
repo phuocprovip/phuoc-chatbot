@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat with Phuoc</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">P</span>
+      <div>
+        <h1>Phuoc <span class="ai-tag">AI version</span></h1>
+        <p>Answers from what Phuoc has shared</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Chat -->
+    <section class="card chat" aria-labelledby="chat-title">
+      <div class="card-head">
+        <h2 id="chat-title">Chat</h2>
+        <button id="new-chat" class="btn ghost" type="button">New chat</button>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite">
+        <div id="empty" class="empty">
+          <p class="empty-title">Hey, I'm Phuoc. What's up?</p>
+          <p class="empty-sub">Ask me about my work, skills or life, in English or Vietnamese.</p>
+          <div class="suggestions">
+            <button type="button" class="chip">Tell me about yourself</button>
+            <button type="button" class="chip">Where do you work?</button>
+            <button type="button" class="chip">What are you good at?</button>
+            <button type="button" class="chip">What do you do for fun?</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="composer" class="composer">
+        <textarea id="input" rows="1" maxlength="2000" placeholder="Message Phuoc…" aria-label="Message"></textarea>
+        <button id="send" class="btn primary" type="submit">Send</button>
+      </form>
+      <p class="hint">Enter to send · Shift+Enter for a new line</p>
+    </section>
+
+    <!-- Knowledge base / ingestion -->
+    <section class="card knowledge" aria-labelledby="kb-title">
+      <div class="card-head">
+        <h2 id="kb-title">Knowledge base</h2>
+        <span id="kb-status" class="pill muted">Loading…</span>
+      </div>
+
+      <p class="kb-folder" id="kb-folder"></p>
+
+      <div class="stats">
+        <div><span id="stat-rows" class="stat-num">–</span><span class="stat-label">sections in database</span></div>
+        <div><span id="stat-files" class="stat-num">–</span><span class="stat-label">files</span></div>
+      </div>
+
+      <ul id="kb-files" class="files"></ul>
+      <p id="kb-orphans" class="note" hidden></p>
+
+      <div class="kb-actions">
+        <button id="ingest" class="btn primary" type="button">Run ingestion</button>
+        <button id="refresh" class="btn ghost" type="button">Refresh</button>
+      </div>
+
+      <div id="ingest-result" class="result" hidden></div>
+
+      <p class="note">Edit the Markdown files in the Knowledge folder, then run ingestion. Only new or changed sections are re-embedded.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

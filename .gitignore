@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+
+# Secrets: real settings stay on your machine. Copy appsettings.example.json to start.
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+
+# Generated eval reports
+Evals/results/

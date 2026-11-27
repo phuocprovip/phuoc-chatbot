@@ -1,0 +1,20 @@
+# Build output from your machine (the image builds its own)
+bin/
+obj/
+.vs/
+.claude/
+
+# Secrets: appsettings.json holds the API key and DB password. It is mounted at run time
+# instead (see compose.yaml), so it never ends up inside an image you might share.
+appsettings*.json
+
+# Content mounted at run time, so editing it never needs a rebuild
+Knowledge/
+Evals/
+Persona.md
+
+# Docker files themselves
+Dockerfile
+compose.yaml
+.dockerignore
+DOCKER.md
