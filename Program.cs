@@ -14,11 +14,13 @@ using Phuoc_AI.Web;
 //   dotnet run -- chat [--debug]     chat in the console (--debug shows retrieved sections)
 //   dotnet run -- ingest [folder]    load Markdown files (default: ./Knowledge) into the database
 //   dotnet run -- eval [--no-judge] [--only id1,id2]   score the bot against Evals/cases.json
+//   dotnet run -- eval --retrieval [--only ...]        compare search modes on retrieval only (fast, no answers)
+//   dotnet run -- search "query" [--mode vector|keyword|hybrid]   show how every chunk ranks for a query
 
 var config = AppConfig.Load();
 var command = args.FirstOrDefault()?.ToLowerInvariant();
 
-if (command is "ingest" or "chat" or "eval")
+if (command is "ingest" or "chat" or "eval" or "search")
 {
     var services = new ServiceCollection().AddPhuocAi(config);
 #pragma warning disable ASP0000 // Console commands use their own container; the web host is never built in this branch.
@@ -28,6 +30,8 @@ if (command is "ingest" or "chat" or "eval")
 
     if (command == "ingest")
         await RunIngestAsync(scope.ServiceProvider, args.Length > 1 ? Path.GetFullPath(args[1]) : ServiceRegistration.KnowledgeFolder(config));
+    else if (command == "search")
+        await RunSearchAsync(scope.ServiceProvider.GetRequiredService<RetrievalService>(), args.Skip(1).ToArray());
     else if (command == "eval")
         Environment.ExitCode = await RunEvalAsync(scope.ServiceProvider, args, ServiceRegistration.KnowledgeFolder(config));
     else
@@ -75,6 +79,20 @@ static async Task RunIngestAsync(IServiceProvider sp, string folder)
     Console.WriteLine($"Ingest done: {result.Added} added, {result.Unchanged} unchanged, {result.Removed} removed.");
 }
 
+static async Task RunSearchAsync(RetrievalService retrieval, string[] args)
+{
+    Console.OutputEncoding = System.Text.Encoding.UTF8;
+    var modeIndex = Array.FindIndex(args, a => a.Equals("--mode", StringComparison.OrdinalIgnoreCase));
+    var mode = modeIndex >= 0 && modeIndex + 1 < args.Length ? Enum.Parse<SearchMode>(args[modeIndex + 1], ignoreCase: true) : SearchMode.Hybrid;
+    var query = string.Join(' ', args.Where((_, i) => modeIndex < 0 || (i != modeIndex && i != modeIndex + 1)));
+
+    var results = await retrieval.RankAsync(query, mode);
+    Console.WriteLine($"{mode} search: {query}\n");
+    Console.WriteLine($"{"#",3}  {"dist",5}  {"bm25",5}  chunk");
+    for (var i = 0; i < Math.Min(results.Count, 15); i++)
+        Console.WriteLine($"{i + 1,3}  {results[i].Distance,5:0.000}  {results[i].KeywordScore,5:0.00}  {results[i].Source}#{results[i].Content.Split('\n')[0]}");
+}
+
 static async Task<int> RunEvalAsync(IServiceProvider sp, string[] args, string knowledgeFolder)
 {
     Console.OutputEncoding = System.Text.Encoding.UTF8;
@@ -87,6 +105,12 @@ static async Task<int> RunEvalAsync(IServiceProvider sp, string[] args, string k
     {
         var ids = args[onlyIndex + 1].Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.OrdinalIgnoreCase);
         cases = cases.Where(c => ids.Contains(c.Id)).ToList();
+    }
+
+    if (args.Contains("--retrieval", StringComparer.OrdinalIgnoreCase))
+    {
+        var retrievalEval = new RetrievalEval(sp.GetRequiredService<ChatService>(), sp.GetRequiredService<RetrievalService>(), sp.GetRequiredService<RagOptions>().TopK);
+        return await retrievalEval.RunAsync(cases);
     }
 
     var useJudge = !args.Contains("--no-judge", StringComparer.OrdinalIgnoreCase);

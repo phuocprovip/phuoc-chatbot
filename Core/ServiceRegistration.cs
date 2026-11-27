@@ -26,7 +26,8 @@ namespace Phuoc_AI.Core
 
             services.AddSingleton<EmbeddingService>();
             services.AddScoped<IngestionService>();
-            services.AddScoped<IKnowledgeSearch, RetrievalService>();
+            services.AddScoped<RetrievalService>();
+            services.AddScoped<IKnowledgeSearch>(sp => sp.GetRequiredService<RetrievalService>());
             services.AddSingleton(new Persona(
                 config["Profile:Name"] ?? "Phuoc",
                 Path.GetFullPath(config["Profile:PersonaPath"] ?? Path.Combine(Directory.GetCurrentDirectory(), "Persona.md"))));

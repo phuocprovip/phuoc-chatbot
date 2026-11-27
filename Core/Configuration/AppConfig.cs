@@ -34,12 +34,16 @@ namespace Phuoc_AI.Core.Configuration
         /// <summary>Chunks farther than this cosine distance are ignored (0 = identical, 2 = opposite).</summary>
         public double MaxDistance { get; init; } = 0.8;
 
+        /// <summary>Vector, Keyword (BM25) or Hybrid (both, merged with Reciprocal Rank Fusion).</summary>
+        public Rag.SearchMode SearchMode { get; init; } = Rag.SearchMode.Hybrid;
+
         public static RagOptions From(IConfiguration config) => new()
         {
             ChatDeployment = config["AzureOpenAI:ChatDeployment"] ?? "gpt-6.1-terra",
             EmbeddingDeployment = config["AzureOpenAI:EmbeddingDeployment"] ?? "text-embedding-3-small",
             TopK = int.TryParse(config["Rag:TopK"], out var k) ? k : 8,
             MaxDistance = double.TryParse(config["Rag:MaxDistance"], System.Globalization.CultureInfo.InvariantCulture, out var d) ? d : 0.8,
+            SearchMode = Enum.TryParse<Rag.SearchMode>(config["Rag:SearchMode"], ignoreCase: true, out var mode) ? mode : Rag.SearchMode.Hybrid,
         };
     }
 }

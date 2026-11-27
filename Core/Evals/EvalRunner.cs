@@ -160,7 +160,7 @@ Reply to grade:
         }
 
         // "career.md#Career highlights" matches a chunk from career.md whose heading path contains "Career highlights".
-        private static bool Matches(RetrievedChunk chunk, string expected)
+        internal static bool Matches(RetrievedChunk chunk, string expected)
         {
             var hash = expected.IndexOf('#');
             var file = hash >= 0 ? expected[..hash] : expected;

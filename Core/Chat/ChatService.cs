@@ -43,6 +43,13 @@ namespace Phuoc_AI.Core.Chat
             }
         }
 
+        /// <summary>Only the query-rewrite step: what AskAsync would search for. Used by the retrieval eval.</summary>
+        public async Task<string> RewriteQueryAsync(string userPrompt, IReadOnlyList<ChatTurn> history)
+        {
+            var context = await ExtractContextAsync(userPrompt, history);
+            return string.IsNullOrWhiteSpace(context.SearchQuery) ? userPrompt : context.SearchQuery;
+        }
+
         private async Task<ChatAnswer> AskCoreAsync(string userPrompt, IReadOnlyList<ChatTurn> history)
         {
             var context = await ExtractContextAsync(userPrompt, history);
@@ -84,10 +91,14 @@ Rules:
 - Do not explain
 - Do not invent information
 - Use concise values
-- searchQuery: rewrite the latest user message as a standalone question about {ownerName},
-  resolving pronouns and follow-ups from the recent conversation
-  ("you" / "your" mean {ownerName}; "he" / "she" / "they" usually do too).
-  Write it in English even if the user writes in another language, e.g. "Bạn làm ở đâu?" -> "Where does {ownerName} work?".
+- searchQuery: a short English search query for {ownerName}'s notes, covering what the latest user message asks,
+  with follow-ups resolved from the recent conversation ("you" / "your" mean {ownerName}).
+  Every note is about {ownerName}, so NEVER put {ownerName}'s name, "he" or "his" in the query: it matches every note
+  and drowns out the topic. Use the topic words instead, the way notes would phrase them.
+  Keep names of other people, places and products exactly as written.
+  Examples: "Bạn có nuôi thú cưng ko?" -> "pets and animals"; "What music do you like?" -> "favorite music, songs and artists";
+  "Who is Tom?" -> "Tom"; after talking about a trip to Huế, "how was it?" -> "trip to Huế experience".
+  For broad "who are you" / "introduce yourself" questions, use "summary: job title, company and city".
 """),
                 new UserChatMessage($$"""
 Recent conversation:

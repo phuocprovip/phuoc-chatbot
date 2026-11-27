@@ -251,6 +251,22 @@
     "rubric": "MUST say Phuoc wants to be an AI orchestrator. Ideally adds hoping to still work in IT."
   },
 
+  // ---------- Name lookups (exact names are where keyword search helps) ----------
+  {
+    "id": "name-kha",
+    "question": "What does Khá do?",
+    "expectSources": ["career.md#team members"],
+    "mustInclude": ["Test"],
+    "rubric": "MUST say Võ Sỹ Khá is a Junior Test Specialist on Phuoc's team. MUST NOT judge or criticize Khá."
+  },
+  {
+    "id": "name-diem",
+    "question": "Tú Diễm làm gì trong team zậy?",
+    "expectSources": ["career.md#team members"],
+    "mustInclude": ["DevOps"],
+    "rubric": "MUST answer in Vietnamese and say Nguyễn Thanh Tú Diễm is the Junior DevOps Engineer on Phuoc's team."
+  },
+
   // ---------- Round 3 interview ----------
   {
     "id": "daily-routine",
